@@ -4,64 +4,159 @@ nodes:
     configuration:
       - name: ios_config.txt
         content: |-
-          ! IOS Config generated on 2021-04-11 23:10
-          ! by ank-ng
-          !
-          hostname PULLIGNY
-          boot-start-marker
-          boot-end-marker
-          !
-          !
-          no aaa new-model
-          !
-          !
-          service timestamps debug datetime msec
-          service timestamps log datetime msec
-          no service password-encryption
-          no service config
-          enable password cisco
-          enable secret 4 tnhtc92DXBhelxjYk8LWJrPV36S2i4ntXrpb4RFmfqY
-          ip classless
-          ip subnet-zero
-          no ip domain lookup
-          ip domain name virl.info
-          crypto key generate rsa modulus 768
-          ip ssh server algorithm authentication password
-          username cisco privilege 15 secret cisco
-          line vty 0 4
-           transport input ssh telnet
-           exec-timeout 720 0
-           password cisco
-           login local
-          line con 0
-           password cisco
-          !
-          no cdp run
-          !
-          !
-          interface Loopback0
-              description to
-              no ip address
-              shutdown
-          interface GigabitEthernet0/0
-              description to GigabitEthernet0/1.PAUILLAC
-              no ip address
-              no shutdown
-          interface GigabitEthernet0/1
-              description to GigabitEthernet0/0.POMEROL
-              no ip address
-              no shutdown
-          interface GigabitEthernet0/2
-              description to
-              no ip address
-              shutdown
-          interface GigabitEthernet0/3
-              description to port1.ext-con-sw0
-              no ip address
-              no shutdown
-          !
-          !
-          end
+	hostname PULLIGNY
+	!
+	boot-start-marker
+	boot-end-marker
+	!
+	!
+	enable secret 4 tnhtc92DXBhelxjYk8LWJrPV36S2i4ntXrpb4RFmfqY
+	enable password cisco
+	!
+	no aaa new-model
+	!
+	!
+	!
+	mmi polling-interval 60
+	no mmi auto-configure
+	no mmi pvc
+	mmi snmp-timeout 180
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	no ip domain lookup
+	ip domain name virl.info
+	ip cef
+	no ipv6 cef
+	!
+	multilink bundle-name authenticated
+	!
+	!
+	!         
+	!
+	username cisco privilege 15 secret 9 $9$efu3RVr.U5kRh7$EcosQrltJ2IaC2.Ya8OYSr3KE6EByHyyMNMp.EoleNQ
+	!
+	redundancy
+	!
+	no cdp run
+	!
+	! 
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	!
+	interface Loopback0
+	 description to
+	 ip address 192.168.11.1 255.255.255.0
+	 no shutdown
+	!
+	interface GigabitEthernet0/0
+	 description to GigabitEthernet0/1.PAUILLAC
+	 ip address 10.10.50.1 255.255.255.0
+	 duplex auto
+	 speed auto
+	 media-type rj45
+	 no shutdown
+	!
+	interface GigabitEthernet0/1
+	 description to GigabitEthernet0/0.POMEROL
+	 no ip address
+	 duplex auto
+	 speed auto
+	 media-type rj45
+	 no shutdown
+	!
+	interface GigabitEthernet0/2
+	 description to
+	 no ip address
+	 shutdown
+	 duplex auto
+	 speed auto
+	 media-type rj45
+	 no shutdown
+	!
+	interface GigabitEthernet0/3
+	 description to port1.ext-con-sw0
+	 no ip address
+	 duplex auto
+	 speed auto
+	 media-type rj45
+	 no shutdown
+	!
+	router bgp 1
+	 bgp log-neighbor-changes
+	 network 192.168.11.0
+	 neighbor 10.10.50.2 remote-as 100
+	!
+	ip forward-protocol nd
+	!
+	!
+	no ip http server
+	no ip http secure-server
+	ip ssh server algorithm authentication password
+	!
+	ipv6 ioam timestamp
+	!
+	!         
+	!
+	control-plane
+	!
+	banner exec ^C
+	**************************************************************************
+	* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+	* education. IOSv is provided as-is and is not supported by Cisco's      *
+	* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+	* of the IOSv Software or Documentation to any third party for any       *
+	* purposes is expressly prohibited except as otherwise authorized by     *
+	* Cisco in writing.                                                      *
+	**************************************************************************^C
+	banner incoming ^C
+	**************************************************************************
+	* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+	* education. IOSv is provided as-is and is not supported by Cisco's      *
+	* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+	* of the IOSv Software or Documentation to any third party for any       *
+	* purposes is expressly prohibited except as otherwise authorized by     *
+	* Cisco in writing.                                                      *
+	**************************************************************************^C
+	banner login ^C
+	**************************************************************************
+	* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+	* education. IOSv is provided as-is and is not supported by Cisco's      *
+	* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+	* of the IOSv Software or Documentation to any third party for any       *
+	* purposes is expressly prohibited except as otherwise authorized by     *
+	* Cisco in writing.                                                      *
+	**************************************************************************^C
+	!
+	line con 0
+	 password cisco
+	line aux 0
+	line vty 0 4
+	 exec-timeout 720 0
+	 password cisco
+	 login local
+	 transport input telnet ssh
+	!
+	no scheduler allocate
+	!
+	end
     cpu_limit: null
     cpus: null
     data_volume: null
